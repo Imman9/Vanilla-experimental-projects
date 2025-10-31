@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h2>Emoji Grid Painter</h2>
+    <div class="top">
+      <div class="panel controls" aria-hidden="false">
+        <label
+          >Rows<input id="rows" type="number" min="1" max="60" value="10"
+        /></label>
+        <label
+          >Rows<input id="cols" type="number" min="1" max="60" value="16"
+        /></label>
+        <button id="resize" class="tool small">Resize Grid</button>
+        <button id="clear" class="tool small">Clear</button>
+      </div>
+      <div class="panel">
+        <div>
+          <div style="font-size: 13px; color: #374151; margin-bottom: 6px">
+            Tools
+          </div>
+          <div style="display: flex; gap: 6px">
+            <button class="tool active" data-tool="brush" id="tool-brush">
+              🖌 Brush
+            </button>
+            <button class="tool" data-tool="eraser" id="tool-eraser">
+              ❌ Erase
+            </button>
+            <button class="tool" data-tool="randomEmoji" id="tool-random">
+              🎲 Random
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div>
+          <div style="font-size: 13px; color: #374151; margin-bottom: 6px">
+            Palette
+          </div>
+          <div class="emoji-palette" id="palette"></div>
+        </div>
+        <div style="margin-left: 8px">
+          <button id="add-random-emoji" class="tool small">
+            Add random emoji
+          </button>
+        </div>
+      </div>
+      <div class="panel">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="font-size: 13px; color: #374151">Export / Save</div>
+          <div style="display: flex; gap: 6px">
+            <button id="export-text" class="tool small">Export as .txt</button>
+            <button id="export-image" class="tool small">
+              Export image (html2canvas)
+            </button>
+            <button id="save" class="tool small">Save</button>
+            <button id="load" class="tool small">Load</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-bottom: 8px">
+      <span class="info"
+        >Click or drag to paint. Use brush, erase, or random. Saved art persists
+        via localStorage.</span
+      >
+    </div>
+
+    <div
+      class="grid-wrap"
+      id="gridWrap"
+      role="application"
+      aria-label="Emoji drawing grid"
+    >
+      <div id="grid" class="grid"></div>
+    </div>
+
+    <footer>
+      Tip: To enable image export, include the html2canvas script:
+      <code
+        >https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js</code
+      >
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
